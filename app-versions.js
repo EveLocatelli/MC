@@ -103,7 +103,7 @@
         maisDatas: false,
       },
     },
-    // ---- Versões B dos testes A/B (ficam fora da lista de versões do index; aparecem só em comparar.html) ----
+    // ---- Versões B dos testes A/B (ficam fora da lista do index; aparecem em comparar.html). Com usabilidade:true também ganham link próprio no index ----
     t1: {
       id: 't1',
       nome: 'Teste 1 - PDP antes do endereço',
@@ -134,6 +134,7 @@
     },
     t2: {
       id: 't2',
+      usabilidade: true, // aparece no index como link próprio (navegação em teste de usabilidade)
       nome: 'Teste 2 - Endereço em um único modal',
       descricao: 'V2 com endereço tratado de uma vez: complemento no modal de cobertura e sem etapa de endereço no checkout.',
       oculta: true,
@@ -185,6 +186,7 @@
     },
     t4: {
       id: 't4',
+      usabilidade: true, // aparece no index como link próprio (navegação em teste de usabilidade)
       nome: 'Teste 4 - Fidelidade no pagamento',
       descricao: 'V2 com a escolha de fidelidade na etapa de pagamento (e não na PDP), seguida do total e do Continuar.',
       oculta: true,
