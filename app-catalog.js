@@ -654,21 +654,14 @@ window.APP_CATALOG = {
     {
       "id": "end-01",
       "ordem": 1,
-      "endereco": "R RONETO MACEDO, 19, CAMPO GRANDE - RIO DE JANEIRO/RJ - CEP 23045-300",
+      "endereco": "Rua Henri Dunant, 780, Santo Amaro - São Paulo/SP - CEP: 04709-110",
       "referencia": "",
       "disponivel": true
-    },
-    {
-      "id": "end-02",
-      "ordem": 2,
-      "endereco": "Rua Cedro Alto, 20, Cedro Alto - Brusque/SC - CEP: 88359-700",
-      "referencia": "Casa azul",
-      "disponivel": false
     }
   ],
   "cliente": {
     "cpf": "000.999.777-44",
-    "nome": "Evellyn Locatelli",
+    "nome": "José Fernandes da Silva",
     "celular": "98765-4321",
     "nascimento": "11/10/1992"
   },
