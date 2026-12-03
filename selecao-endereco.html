@@ -714,7 +714,16 @@
     sessionStorage.setItem('enderecosSessao', JSON.stringify(enderecosSessao));
     selecionadoId = novoRaw.id; // endereço recém-adicionado já vem selecionado
   }
-  catalog.enderecos = [...enderecosSessao, ...catalog.enderecos];
+  // Endereço editado pelo lápis: o novo (consultado pelo CEP/número) substitui o original.
+  // Os da sessão saem da lista; os do catálogo ficam ocultos (guardados em 'enderecosOcultos').
+  const enderecosOcultos = parseJSON('enderecosOcultos', []);
+  if (novoRaw && novoRaw.substitui) {
+    const i = enderecosSessao.findIndex((e) => e.id === novoRaw.substitui);
+    if (i >= 0) enderecosSessao.splice(i, 1); else if (!enderecosOcultos.includes(novoRaw.substitui)) enderecosOcultos.push(novoRaw.substitui);
+    sessionStorage.setItem('enderecosSessao', JSON.stringify(enderecosSessao));
+    sessionStorage.setItem('enderecosOcultos', JSON.stringify(enderecosOcultos));
+  }
+  catalog.enderecos = [...enderecosSessao, ...catalog.enderecos].filter((e) => !enderecosOcultos.includes(e.id));
   // Complementos já informados na sessão (endereços da lista, não os recém-adicionados):
   // ao voltar da página de produto, o mesmo endereço não pede o complemento de novo.
   const complementosSessao = parseJSON('complementosSessao', {});
@@ -749,6 +758,18 @@
   // catálogo). Por isso marcamos o input manualmente aqui, clicando em
   // qualquer ponto do wrapper `.mdn-Radio`, e disparamos um 'change' real
   // pra manter o comportamento igual ao de um radio nativo.
+  // Lápis: abre a tela de CEP e número já preenchida com os dados deste endereço.
+  listEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.edit-btn');
+    if (!btn) return;
+    const id = btn.closest('.address-row').querySelector('.mdn-Radio-input').value;
+    const end = catalog.enderecos.find((x) => x.id === id);
+    const d = separarEndereco(end.endereco);
+    window.location.href = 'adicionar-endereco.html?produto=' + encodeURIComponent(produto.id)
+      + '&editar=' + encodeURIComponent(id)
+      + '&cep=' + encodeURIComponent(d.cep) + '&numero=' + encodeURIComponent(d.numero);
+  });
+
   listEl.addEventListener('click', (e) => {
     const wrapper = e.target.closest('.mdn-Radio');
     if (!wrapper) return;

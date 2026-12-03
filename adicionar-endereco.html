@@ -564,6 +564,14 @@
 <script>
   const params = new URLSearchParams(window.location.search);
   const produtoId = params.get('produto');
+  // Edição (lápis da lista de endereços): chega com CEP e número do endereço já preenchidos
+  // e o id do endereço que será substituído se o usuário seguir até o fim.
+  const editarId = params.get('editar');
+  if (editarId) {
+    document.title = 'Editar endereço · Simulador App';
+    document.querySelector('.app-bar h1').textContent = 'Editar endereço';
+    document.querySelector('.form-section .intro').textContent = 'Confira ou altere abaixo os dados do endereço para instalação da internet fixa.';
+  }
 
   const cepInput = document.getElementById('cepInput');
   const numeroInput = document.getElementById('numeroInput');
@@ -598,6 +606,26 @@
     }
     validarFormulario();
   });
+
+  // Pré-preenche CEP e número quando vem do lápis. Feito no 'load' para o bundle Mondrian
+  // (máscara do CEP, label flutuante) já ter inicializado.
+  function preencherParaEdicao() {
+    const cep = (params.get('cep') || '').replace(/\D/g, '');
+    const numero = params.get('numero') || '';
+    if (!cep) return;
+    cepInput.value = cep.length === 8 ? cep.slice(0, 5) + '  -  ' + cep.slice(5) : cep;
+    if (/^s\/?n$/i.test(numero)) {
+      semNumeroCheckbox.checked = true;
+      semNumeroCheckbox.dispatchEvent(new Event('change'));
+    } else {
+      numeroInput.value = numero;
+    }
+    [cepInput, numeroInput].forEach((el) => {
+      el.closest('.mdn-Input').classList.toggle('mdn-Input--activatedField', !!el.value);
+    });
+    validarFormulario();
+  }
+  window.addEventListener('load', () => setTimeout(preencherParaEdicao, 0));
 
   function showToast(msg) {
     const toast = document.getElementById('toast');
@@ -707,6 +735,7 @@
           complemento: complemento,
           referencia: referencia,
           disponivel: true,
+          substitui: editarId || undefined,
         }));
         window.location.href = 'selecao-endereco.html' + (produtoId ? ('?produto=' + encodeURIComponent(produtoId)) : '');
       },
@@ -834,6 +863,7 @@
       complemento: complemento,
       referencia: referencia,
       disponivel: true,
+      substitui: editarId || undefined,
     }));
 
     window.location.href = 'selecao-endereco.html' + (produtoId ? ('?produto=' + encodeURIComponent(produtoId)) : '');

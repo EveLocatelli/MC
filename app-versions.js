@@ -48,8 +48,8 @@
         manterDadosAoAlterarEndereco: false,
         // Vitrine: link "Mais detalhes" no card, abaixo do botão "Eu quero"
         maisDetalhesNoCard: false,
-        // Depois do endereço, a V2 abre a PDP com toggle de fidelidade (pdp-v2) em vez da PDP/resumo antigos
-        pdpV2: false,
+        // Depois do endereço abre a PDP com toggle de fidelidade e carrinho fixo no rodapé (pdp-v2); a PDP/resumo antigos (produto-detalhe) não existem mais no ar
+        pdpV2: true,
         // Dados pessoais no checkout: V2 não pede RG nem nome da mãe
         dadosPessoaisSemRgMae: false,
         // Resumo dos dados pessoais com rótulo em cada dado (CPF, E-mail, Telefone...)
