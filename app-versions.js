@@ -223,7 +223,8 @@
         agendamentoDataPrimeiro: false,
         pagamentoSemTextoApoio: false,
         conclusaoV2: false,
-        coberturaComEnderecoCompleto: false,
+        // Modal de cobertura (CEP novo ou editado) mostra o endereço completo: rua, bairro, cidade/UF e CEP
+        coberturaComEnderecoCompleto: true,
         manterDadosAoAlterarEndereco: false,
         pdpAntesDoEndereco: false,
         // Teste 2: endereço tratado de uma vez no modal "Cobertura na região"
