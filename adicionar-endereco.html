@@ -567,11 +567,6 @@
   // Edição (lápis da lista de endereços): chega com CEP e número do endereço já preenchidos
   // e o id do endereço que será substituído se o usuário seguir até o fim.
   const editarId = params.get('editar');
-  if (editarId) {
-    document.title = 'Editar endereço · Simulador App';
-    document.querySelector('.app-bar h1').textContent = 'Editar endereço';
-    document.querySelector('.form-section .intro').textContent = 'Confira ou altere abaixo os dados do endereço para instalação da internet fixa.';
-  }
 
   const cepInput = document.getElementById('cepInput');
   const numeroInput = document.getElementById('numeroInput');
