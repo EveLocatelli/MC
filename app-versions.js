@@ -209,6 +209,32 @@
         maisDatas: false,
       },
     },
+    t24: {
+      id: 't24',
+      usabilidade: true, // aparece no index como link próprio (navegação em teste de usabilidade)
+      nome: 'Teste 2 + 4 - Endereço em modal e fidelidade no pagamento',
+      descricao: 'V2 com os dois testes juntos: complemento no modal de cobertura (sem etapa de endereço no checkout) e fidelidade na etapa de pagamento (fora da PDP).',
+      oculta: true,
+      flags: {
+        maisDetalhesNoCard: true,
+        pdpV2: true,
+        dadosPessoaisSemRgMae: true,
+        dadosResumoComLabels: true,
+        agendamentoDataPrimeiro: true,
+        pagamentoSemTextoApoio: true,
+        conclusaoV2: true,
+        coberturaComEnderecoCompleto: true,
+        manterDadosAoAlterarEndereco: false,
+        pdpAntesDoEndereco: false,
+        // Teste 2: endereço tratado de uma vez no modal "Cobertura na região"
+        enderecoUnicoNoModal: true,
+        complementoObrigatorioParaTodos: true,
+        pularListaAposNovoEndereco: false,
+        // Teste 4: fidelidade (com/sem) sai da PDP e vai para a etapa de pagamento
+        fidelidadeNoPagamento: true,
+        maisDatas: false,
+      },
+    },
     t5: {
       id: 't5',
       nome: 'Teste 5 - Mais datas no agendamento',
