@@ -257,6 +257,7 @@ if "Cliente" in wb.sheetnames:
             "nome": clean(r0.get("Nome completo (editável)")),
             "celular": clean(r0.get("Celular (não editável no checkout)")),
             "nascimento": clean(r0.get("Data de nascimento (editável, dd/mm/aaaa)")),
+            "mae": clean(r0.get("Nome da mãe (editável)")) or "Maria Fernandes da Silva",
         }
 
 # Aba "Agendamento": períodos da visita técnica + regra das datas (D+N, quantidade)

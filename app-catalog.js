@@ -663,7 +663,8 @@ window.APP_CATALOG = {
     "cpf": "000.999.777-44",
     "nome": "José Fernandes da Silva",
     "celular": "98765-4321",
-    "nascimento": "11/10/1992"
+    "nascimento": "11/10/1992",
+    "mae": "Maria Fernandes da Silva"
   },
   "agendamento": {
     "periodos": [
