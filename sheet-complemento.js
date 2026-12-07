@@ -27,7 +27,7 @@
       + '<button type="button" class="edit-btn" aria-label="Editar endereço"><span class="mdn-Icon-lapis mdn-Icon--md" aria-hidden="true"></span></button></div>'
       + '<div class="campos">'
       + '<div class="mdn-Input"><select id="scComp" class="mdn-Input-field" data-mdn-type="select" style="background-image:none">'
-      + '<option value="" selected>Selecione</option><option value="Apartamento 1">Apartamento 1</option><option value="Apartamento 2">Apartamento 2</option><option value="Apartamento 3">Apartamento 3</option><option value="outro">Quero informar meu complemento</option></select>'
+      + '<option value="" selected>Selecione</option><option value="outro">Quero informar meu complemento</option><option value="Apartamento 1">Apartamento 1</option><option value="Apartamento 2">Apartamento 2</option><option value="Apartamento 3">Apartamento 3</option></select>'
       + '<span class="mdn-Icon-baixo mdn-Icon--md mdn-Input-select-arrow"></span>'
       + '<label for="scComp" class="mdn-Input-label"></label></div>'
       + '<div class="mdn-Input" id="scOutroWrap" hidden><input class="mdn-Input-field" id="scOutro" type="text" autocomplete="off"><label for="scOutro" class="mdn-Input-label">Complemento</label></div>'
