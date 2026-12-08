@@ -222,7 +222,7 @@
         dadosResumoComLabels: false,
         agendamentoDataPrimeiro: false,
         pagamentoSemTextoApoio: false,
-        conclusaoV2: false,
+        conclusaoV2: true, // tela de conclusão no formato do Figma (pedido, próximos passos, resumo)
         // Modal de cobertura (CEP novo ou editado) mostra o endereço completo: rua, bairro, cidade/UF e CEP
         coberturaComEnderecoCompleto: true,
         manterDadosAoAlterarEndereco: false,
