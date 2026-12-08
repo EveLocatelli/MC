@@ -867,6 +867,17 @@
   }
   const editaveis = Object.keys(validadores);
 
+  // RG: só números e, no final, o dígito X (aceita x minúsculo e converte). Vale também para colar texto.
+  if (campos.rg) {
+    campos.rg.setAttribute('maxlength', '12');
+    campos.rg.addEventListener('input', () => {
+      let v = campos.rg.value.toUpperCase().replace(/[^0-9X]/g, '');
+      const i = v.indexOf('X');
+      if (i >= 0) v = v.slice(0, i).replace(/X/g, '') + 'X'; // o X só vale como último caractere
+      if (v !== campos.rg.value) campos.rg.value = v;
+    });
+  }
+
   function erroDe(nome) { return validadores[nome](campos[nome].value); }
   function mostrarErro(nome) {
     const el = document.querySelector(`[data-error="${nome}"]`);
@@ -1626,7 +1637,7 @@
   const etapaDemo = new URLSearchParams(location.search).get('etapa');
   if (etapaDemo === 'pagamento' || etapaDemo === 'agenda') {
     const set = (id, v) => { const el = $(id); if (el && !el.disabled && !el.value) { el.value = v; ['input', 'keyup', 'blur'].forEach((t) => el.dispatchEvent(new Event(t, { bubbles: true }))); } };
-    set('email', 'nome@email.com'); set('rg', '12.345.678-9'); set('mae', 'Maria Locatelli');
+    set('email', 'nome@email.com'); set('rg', '123456789'); set('mae', 'Maria Locatelli');
     enderecoConfirmadoNoCheckout = true; // o endereço também já vem confirmado (senão o agendamento continuaria apagado)
     try { sessionStorage.setItem('checkoutEnderecoOk', '1'); } catch (e) {}
     // Rola a área de rolagem até o começo da etapa (logo abaixo da barra do topo)
