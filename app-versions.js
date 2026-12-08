@@ -44,6 +44,8 @@
       nome: 'V1 - As is',
       descricao: 'Cópia da jornada como está no ar hoje.',
       flags: {
+        // Nome do plano de 1 GB: no ar hoje é "Fibra 1GB"; nas demais versões é "Fibra 1 Giga"
+        nomePlanoFibraGiga: false,
         // Alterar endereço no checkout: no ar hoje refaz a jornada (inclusive dados pessoais)
         manterDadosAoAlterarEndereco: false,
         // Vitrine: link "Mais detalhes" no card, abaixo do botão "Eu quero"
@@ -280,8 +282,8 @@
   window.setMostrarSelo = function (v) { try { localStorage.setItem(CHAVE_SELO, v ? '1' : '0'); } catch (e) {} };
 
   // Selo discreto no canto da tela com a versão ativa (pode ser escondido na index)
-  var mostrar = true;
-  try { mostrar = localStorage.getItem(CHAVE_SELO) !== '0'; } catch (e) {}
+  var mostrar = false; // por padrão o selo fica escondido (quem não passa pelo index não tem como desligar)
+  try { mostrar = localStorage.getItem(CHAVE_SELO) === '1'; } catch (e) {}
   var frame = document.querySelector('.app-frame');
   if (mostrar && frame) {
     var selo = document.createElement('div');

@@ -112,7 +112,7 @@
     box.appendChild(link);
   });
   var selo = document.getElementById('mostrarSelo');
-  try { selo.checked = localStorage.getItem('appMostrarSelo') !== '0'; } catch (e) { selo.checked = true; }
+  try { selo.checked = localStorage.getItem('appMostrarSelo') === '1'; } catch (e) { selo.checked = false; }
   selo.addEventListener('change', function () { window.setMostrarSelo(selo.checked); });
 </script>
 

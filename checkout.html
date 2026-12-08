@@ -1329,7 +1329,8 @@
     $('pagBadge').hidden = false;
     $('stepPagamento').classList.add('is-done');
     $('termosWrap').hidden = false;
-    setTimeout(() => $('termosWrap').scrollIntoView({ behavior: 'smooth', block: 'end' }), 50);
+    // volta ao topo para a pessoa rever, como resumo, tudo o que já preencheu (antes de aceitar os termos e finalizar)
+    setTimeout(() => $('scrollArea').scrollTo({ top: 0, behavior: 'smooth' }), 50);
   }
   function editarPagamento() {
     $('pagResumo').hidden = true; $('pagBadge').hidden = true;

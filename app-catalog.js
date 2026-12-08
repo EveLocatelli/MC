@@ -731,3 +731,10 @@ window.APP_CATALOG = {
     }
   }
 };
+
+// Nome do plano de 1 GB: "Fibra 1 Giga" em todas as versões, exceto onde a flag nomePlanoFibraGiga for false (V1 / As is)
+(function () {
+  var f = (window.APP_VERSION && window.APP_VERSION.flags) || {};
+  var p = window.APP_CATALOG && window.APP_CATALOG.produtos && window.APP_CATALOG.produtos['fibra-1gb'];
+  if (p && f.nomePlanoFibraGiga !== false) p.nome = 'Fibra 1 Giga';
+})();
