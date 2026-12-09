@@ -129,3 +129,9 @@
   .bottom-sheet .campos{display:flex;flex-direction:column;gap:24px;width:100%;}
   .bottom-sheet .mdn-Input{width:100%;}
   .bottom-sheet .sheet-cta:disabled{opacity:.32;cursor:not-allowed;}
+  /* Telas baixas (celular pequeno, barra do navegador, teclado aberto): o corpo rola, mas nada dentro dele
+     encolhe — antes o botão Continuar era "espremido" e o título se sobrepunha ao texto. */
+  .bottom-sheet .bar-wrapper,.bottom-sheet .header{flex-shrink:0;}
+  .bottom-sheet .body > *{flex-shrink:0;}
+  .bottom-sheet .sheet-cta{flex-shrink:0;min-height:48px;}
+  .bottom-sheet .campos > *{flex-shrink:0;}
